@@ -3,6 +3,24 @@
 An experimental, touch-first MP3 chart generator for the Galaxy Tab S10 Lite.
 [Built with Autochart](https://github.com/dvar0/autochart). Independent Android project.
 
+## Install with Obtainium
+
+In Obtainium select **Add app**, paste the repository URL below, then use the GitHub source and select **Add**. Stable releases include one signed universal APK.
+
+```text
+https://github.com/lydiaperspective/autochart-android-experiment
+```
+
+[Latest signed release](https://github.com/lydiaperspective/autochart-android-experiment/releases/latest)
+
+Moving from a debug build? Save your charts first, then uninstall the debug APK once. Its signing key differs from the release key. Uninstalling clears app data and models. Subsequent releases use the same package and lyd-dev signing key.
+
+## Publishing updates
+
+Increment `release-version.txt` on main, for example from v0.1.1 to v0.1.2. Android versionCode is major × 1,000,000 + minor × 1,000 + patch. Each minor and patch must be below 1000. GitHub Actions builds and lints the app, signs and verifies the APK in a separate job, and publishes a stable GitHub Release with SHA256SUMS.txt. Use the manual workflow on main to retry an unpublished version. Never replace an existing release with different bytes.
+
+Configure GitHub Actions secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD. The ANDROID_SIGNING_KEYSTORE_BASE64, ANDROID_SIGNING_STORE_PASSWORD, ANDROID_SIGNING_KEY_ALIAS and ANDROID_SIGNING_KEY_PASSWORD names also work. The alias defaults to lyd-dev and the key password defaults to the store password.
+
 ## First run
 
 1. Update Android System WebView. Install the debug APK or build it below.
